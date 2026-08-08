@@ -1,0 +1,37 @@
+# https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+version: 2
+
+updates:
+  # Python dependencies declared in pyproject.toml. NERD itself has zero
+  # runtime dependencies by design (see docs/ARCHITECTURE.md) — this
+  # currently only tracks the [dev] extras: pytest, ruff, mypy.
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 4 # let a new release sit for a few days before adopting it
+    groups:
+      python-dependencies:
+        patterns: ["*"] # one batched PR instead of one-per-dependency; there are only 3 of these
+    labels:
+      - "dependencies"
+      - "python"
+
+  # Actions referenced across .github/workflows/*.yml (checkout,
+  # setup-python, upload/download-artifact, codeql-action, ...).
+  # Particularly worth having: codeql-action v3 is being deprecated in
+  # December 2026, and this is what catches that kind of bump automatically
+  # instead of it being noticed manually.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 4
+    groups:
+      github-actions:
+        patterns: ["*"]
+    labels:
+      - "dependencies"
+      - "github-actions"

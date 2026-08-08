@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    name: Lint (ruff + mypy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install lint tools
+        run: pip install -e ".[dev]"
+
+      - name: ruff check
+        run: ruff check .
+
+      - name: ruff format --check
+        run: ruff format --check .
+
+      - name: mypy
+        run: mypy nerd
+
+  test:
+    name: Test (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The core unit tests are pure Python and don't need this, but the
+      # cc65 suite (da65/ca65/ld65) is required for tests/test_pipeline_integration.py,
+      # which runs the real disassemble/reassemble round-trip against synthetic
+      # ROMs. That test auto-skips if cc65 isn't found, but CI should actually
+      # exercise it rather than silently skip.
+      - name: Install cc65
+        run: sudo apt-get update && sudo apt-get install -y cc65
+
+      - name: Install NERD
+        run: pip install -e ".[dev]"
+
+      - name: pytest
+        run: pytest tests/ -v
