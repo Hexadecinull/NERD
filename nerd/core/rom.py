@@ -3,7 +3,7 @@ iNES / NES 2.0 header parsing and ROM splitting.
 
 Reads the 16-byte header at the front of a .nes file to work out exactly
 how large the PRG-ROM and CHR-ROM areas are, then slices the file into
-header.bin / (trainer.bin) / prg.bin / chr.bin — generalizing the fixed
+header.bin / (trainer.bin) / prg.bin / chr.bin, generalizing the fixed
 32KB+16KB assumption a hand-written splitter would otherwise hard-code.
 """
 
@@ -18,10 +18,7 @@ TRAINER_SIZE = 512
 PRG_BANK_SIZE = 16384  # 16 KiB
 CHR_BANK_SIZE = 8192  # 8 KiB
 
-# The largest PRG-ROM size that can be disassembled as a single linear
-# block addressed from (0x10000 - prg_size) up to $FFFF. Above this, the
-# ROM has more PRG data than fits in one 16-bit-addressable window, which
-# means it relies on bank switching NERD doesn't model yet.
+# Largest PRG that fits one linear disassembly block (bank switching not modeled).
 MAX_LINEAR_PRG_SIZE = 32768
 
 
@@ -29,13 +26,13 @@ MAX_LINEAR_PRG_SIZE = 32768
 class INesHeader:
     raw: bytes
     prg_rom_size: int  # bytes
-    chr_rom_size: int  # bytes (0 means CHR-RAM — nothing to disassemble/split)
+    chr_rom_size: int  # bytes (0 means CHR-RAM, nothing to disassemble/split)
     mapper: int
     has_trainer: bool
     battery_backed: bool
     mirroring: str
     is_nes20: bool
-    uses_extended_size: bool  # NES 2.0 byte 9 nonzero — sizes may be undercounted
+    uses_extended_size: bool  # NES 2.0 byte 9 nonzero, sizes may be undercounted
 
     @property
     def prg_banks(self) -> int:
@@ -56,7 +53,7 @@ def parse_header(data: bytes) -> INesHeader:
     header = data[:HEADER_SIZE]
     if header[:4] != INES_MAGIC:
         raise ValueError(
-            "Not a valid iNES/NES 2.0 ROM — missing the 'NES\\x1a' magic bytes "
+            "Not a valid iNES/NES 2.0 ROM, missing the 'NES\\x1a' magic bytes "
             "at offset 0. Is this actually a .nes file?"
         )
 

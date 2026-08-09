@@ -11,7 +11,7 @@ Mesen 2's "CDLv2" layout begins with a 9-byte header: the 5-byte ASCII
 signature "CDLv2" followed by a little-endian CRC32 of the PRG-ROM, then
 one status byte per PRG-ROM byte, then one status byte per CHR-ROM byte.
 NERD recognizes this signature when present and cross-checks the embedded
-CRC32 against the PRG data you're disassembling — this catches "wrong CDL
+CRC32 against the PRG data you're disassembling. This catches "wrong CDL
 for this ROM" mistakes before they produce a garbled disassembly, rather
 than silently mis-aligning by a few bytes. For any other CDL layout, NERD
 falls back to inferring the header size from the file's total length,
@@ -33,7 +33,7 @@ CDLV2_HEADER_SIZE = 9  # 5-byte magic + 4-byte little-endian CRC32 of PRG-ROM
 class CdlRange:
     start: int
     end: int
-    type: str  # "Code" or "ByteTable" — the only two da65 RANGE types NERD emits
+    type: str  # "Code" or "ByteTable", the only two da65 RANGE types NERD emits
 
 
 @dataclass(frozen=True)
@@ -47,7 +47,7 @@ def inspect_header(cdl_path: Path, prg_data: bytes, chr_size: int) -> CdlHeaderI
     """Work out how many header bytes precede the per-byte status data.
 
     `prg_data` must be the actual PRG-ROM bytes (e.g. `split.prg`), not just
-    a size — the CDLv2 CRC check needs the real ROM content to compare
+    a size, since the CDLv2 CRC check needs the real ROM content to compare
     against, not the CDL file's own per-byte flag data.
     """
     data = cdl_path.read_bytes()
@@ -61,7 +61,7 @@ def inspect_header(cdl_path: Path, prg_data: bytes, chr_size: int) -> CdlHeaderI
     if header_size < 0:
         raise ValueError(
             f"'{cdl_path.name}' ({len(data)} bytes) is smaller than this ROM's "
-            f"PRG+CHR size ({len(prg_data) + chr_size} bytes) — this CDL file doesn't "
+            f"PRG+CHR size ({len(prg_data) + chr_size} bytes), this CDL file doesn't "
             "appear to match this ROM."
         )
     return CdlHeaderInfo(header_size=header_size, format="unknown", crc_ok=None)

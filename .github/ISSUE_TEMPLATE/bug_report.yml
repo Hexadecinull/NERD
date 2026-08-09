@@ -7,8 +7,8 @@ body:
     attributes:
       value: |
         Thanks for taking the time to report a bug! A couple of notes first:
-        - This is for **NERD's software behavior** (crashes, wrong output, CI failures, etc.) — not for help obtaining or sharing ROM files. See the README's educational-use section.
-        - If the bug involves a specific ROM, a synthetic/homebrew repro is far more useful than a description of a commercial game, since maintainers can't use commercial ROMs to debug either — see `tests/test_pipeline_integration.py` for the pattern of building one in a few lines.
+        - This is for **NERD's software behavior** (crashes, wrong output, CI failures, etc.), not for help obtaining or sharing ROM files. See the README's educational-use section.
+        - If the bug involves a specific ROM, a synthetic/homebrew repro is far more useful than a description of a commercial game, since maintainers can't use commercial ROMs to debug either. See `tests/test_pipeline_integration.py` for the pattern of building one in a few lines.
 
   - type: textarea
     id: description
@@ -42,7 +42,7 @@ body:
     id: log
     attributes:
       label: Relevant log output
-      description: Output from the log pane (GUI) or terminal (CLI) — pasted as-is.
+      description: Output from the log pane (GUI) or terminal (CLI), pasted as-is.
       render: shell
 
   - type: textarea
@@ -50,7 +50,7 @@ body:
     attributes:
       label: ROM details (if relevant)
       description: >-
-        Several bugs found during development were specific to ROM structure —
+        Several bugs found during development were specific to ROM structure:
         PRG/CHR size, mapper number, whether there's a trainer, and whether a
         CDL file was used all matter. `nerd disasm` logs the mapper/PRG/CHR
         size for you at the start of its output.

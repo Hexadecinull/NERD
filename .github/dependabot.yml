@@ -2,9 +2,7 @@
 version: 2
 
 updates:
-  # Python dependencies declared in pyproject.toml. NERD itself has zero
-  # runtime dependencies by design (see docs/ARCHITECTURE.md) — this
-  # currently only tracks the [dev] extras: pytest, ruff, mypy.
+  # Python deps in pyproject.toml: dev extras only, NERD has zero runtime deps
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
@@ -18,11 +16,7 @@ updates:
       - "dependencies"
       - "python"
 
-  # Actions referenced across .github/workflows/*.yml (checkout,
-  # setup-python, upload/download-artifact, codeql-action, ...).
-  # Particularly worth having: codeql-action v3 is being deprecated in
-  # December 2026, and this is what catches that kind of bump automatically
-  # instead of it being noticed manually.
+  # Actions in .github/workflows/*.yml; catches deprecations like codeql-action v3 automatically
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

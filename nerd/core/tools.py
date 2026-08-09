@@ -1,6 +1,6 @@
 """
 Locating and sanity-checking the external cc65 toolchain (da65, ca65, ld65)
-that NERD shells out to. NERD never bundles or reimplements these — it just
+that NERD shells out to. NERD never bundles or reimplements these, it just
 needs to know they're on PATH.
 """
 
@@ -33,7 +33,7 @@ def check_tool(name: str) -> ToolStatus:
         if text:
             version = text.splitlines()[0]
     except Exception:
-        pass  # Tool exists but --version failed/timed out — not fatal, just unreported.
+        pass  # --version failed or timed out, non-fatal.
 
     return ToolStatus(name=name, found=True, path=path, version=version)
 

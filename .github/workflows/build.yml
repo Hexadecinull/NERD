@@ -40,17 +40,11 @@ jobs:
           pip install pyinstaller
 
       - name: Build standalone executable
-        # See nerd.spec for why pathex=['.'] is required (not decorative) —
-        # verified by building and actually running the binary, not just
-        # trusting a clean PyInstaller exit code.
+        # pathex=['.'] is required, not decorative: see nerd.spec
         run: pyinstaller nerd.spec --noconfirm
 
       - name: Smoke test the built binary
-        # Deliberately just --help, not a real ROM run: this only needs to
-        # prove the frozen binary starts up and its imports resolve. da65/
-        # ca65/ld65 aren't installed on these runners (NERD's own CI job
-        # covers the real pipeline against the actual toolchain), and a
-        # user's ROM/CDL obviously isn't available here either.
+        # --help only: proves imports resolve; cc65/ROM/CDL aren't on this runner
         shell: bash
         run: ${{ matrix.built_name }} --help
 

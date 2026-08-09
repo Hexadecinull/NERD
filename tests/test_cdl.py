@@ -64,8 +64,7 @@ def test_inspect_header_cdlv2_crc_mismatch(tmp_path: Path):
 
 
 def test_inspect_header_cdlv2_detects_wrong_rom(tmp_path: Path):
-    # CRC was computed against a *different* PRG than the one we now pass in —
-    # this is the "applied the wrong CDL log to this ROM" scenario.
+    # simulates "applied the wrong CDL log to this ROM"
     original_prg = bytes([0xEA]) * 100
     crc = zlib.crc32(original_prg)
     flags_body = bytes([0x01]) * 100 + bytes([0x00]) * 50

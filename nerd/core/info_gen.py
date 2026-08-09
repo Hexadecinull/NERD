@@ -1,7 +1,7 @@
 """
 Generation of da65 .info configuration files: the GLOBAL block (I/O file
-names, start address, CPU), the standard hardware LABEL block, and — when
-CDL data is available — the computed RANGE block.
+names, start address, CPU), the standard hardware LABEL block, and (when
+CDL data is available) the computed RANGE block.
 """
 
 from __future__ import annotations

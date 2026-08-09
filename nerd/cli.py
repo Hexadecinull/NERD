@@ -1,8 +1,8 @@
 """
 Command-line interface for NERD.
 
-Running `nerd` (or `python -m nerd`) with no arguments launches the GUI —
-everything else is subcommands for scripting/CI use.
+Running `nerd` (or `python -m nerd`) with no arguments launches the GUI.
+Everything else is subcommands for scripting/CI use.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from .core.tools import check_tools
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="nerd", description="NERD — NES ROM Disassembler")
+    parser = argparse.ArgumentParser(prog="nerd", description="NERD – NES ROM Disassembler")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 

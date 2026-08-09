@@ -39,11 +39,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      # The core unit tests are pure Python and don't need this, but the
-      # cc65 suite (da65/ca65/ld65) is required for tests/test_pipeline_integration.py,
-      # which runs the real disassemble/reassemble round-trip against synthetic
-      # ROMs. That test auto-skips if cc65 isn't found, but CI should actually
-      # exercise it rather than silently skip.
+      # Needed so test_pipeline_integration.py exercises real cc65 instead of skipping
       - name: Install cc65
         run: sudo apt-get update && sudo apt-get install -y cc65
 

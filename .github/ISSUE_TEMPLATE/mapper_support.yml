@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        NERD currently disassembles PRG-ROM as a single linear block, which only works when the whole PRG-ROM is ≤32KB (see `docs/ARCHITECTURE.md` for why). Anything bank-switched beyond that — MMC1, MMC3, UxROM, CNROM, and friends — needs per-bank splitting and a bank-switching-aware linker config that doesn't exist yet. This template collects what's actually needed to scope that work.
+        NERD currently disassembles PRG-ROM as a single linear block, which only works when the whole PRG-ROM is ≤32KB (see `docs/ARCHITECTURE.md` for why). Anything bank-switched beyond that (MMC1, MMC3, UxROM, CNROM, and friends) needs per-bank splitting and a bank-switching-aware linker config that doesn't exist yet. This template collects what's actually needed to scope that work.
 
   - type: input
     id: mapper
@@ -30,12 +30,12 @@ body:
       label: Can you help validate this?
       description: >-
         Bank-switched support will need a real bit-exact round-trip test, the
-        same way NROM/MMC1 support was validated — synthetic multi-bank ROMs
+        same way NROM/MMC1 support was validated. Synthetic multi-bank ROMs
         work fine for this, no commercial ROM needs to be shared anywhere.
       options:
-        - "Yes — I can test locally and report back"
-        - "Yes — and I'm willing to help build a synthetic multi-bank test fixture"
-        - "No — requesting only"
+        - "Yes, I can test locally and report back"
+        - "Yes, and I'm willing to help build a synthetic multi-bank test fixture"
+        - "No, requesting only"
     validations:
       required: true
 

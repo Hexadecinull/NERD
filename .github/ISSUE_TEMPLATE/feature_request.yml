@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        For bank-switched mapper support specifically (MMC1, MMC3, UxROM, CNROM, ...), use the **Mapper support request** template instead — it asks for the details actually needed to scope that kind of work.
+        For bank-switched mapper support specifically (MMC1, MMC3, UxROM, CNROM, ...), use the **Mapper support request** template instead. It asks for the details actually needed to scope that kind of work.
 
   - type: textarea
     id: problem

@@ -6,12 +6,12 @@ the *real* da65/ca65/ld65, and checks the rebuild is bit-exact.
 This exists because none of the three real bugs found while building NERD
 (da65 rejecting a duplicate input filename, a CRC check comparing the wrong
 bytes, main.s silently dropping the trainer block) were things the
-pure-logic unit tests could have caught — only actually running the
+pure-logic unit tests could have caught. Only actually running the
 toolchain surfaced them.
 
 Skipped automatically if cc65 isn't on PATH (e.g. a contributor's machine
 without it installed); CI installs cc65 specifically so this runs there.
-Uses only synthetic, generated-in-memory ROM data — no copyrighted game
+Uses only synthetic, generated-in-memory ROM data, no copyrighted game
 content is used or required.
 """
 
@@ -32,7 +32,7 @@ def _make_rom(prg_banks: int = 1, chr_banks: int = 1, trainer: bool = False, prg
     data = header
     if trainer:
         data += bytes(512)
-    data += bytes([prg_fill]) * (prg_banks * 16384)  # NOPs — trivial to disassemble/reassemble even with no CDL
+    data += bytes([prg_fill]) * (prg_banks * 16384)  # NOPs, trivial to disassemble even with no CDL
     data += bytes([0x00]) * (chr_banks * 8192)
     return data
 
@@ -40,8 +40,8 @@ def _make_rom(prg_banks: int = 1, chr_banks: int = 1, trainer: bool = False, prg
 @pytest.mark.parametrize(
     "prg_banks,chr_banks,trainer",
     [
-        (2, 1, False),  # 32KB PRG / 8KB CHR — STARTADDR $8000
-        (1, 1, False),  # 16KB PRG / 8KB CHR — STARTADDR $C000
+        (2, 1, False),  # 32KB PRG / 8KB CHR, STARTADDR $8000
+        (1, 1, False),  # 16KB PRG / 8KB CHR, STARTADDR $C000
         (1, 0, False),  # CHR-RAM (no chr.bin at all)
         (1, 1, True),  # trainer block present
     ],

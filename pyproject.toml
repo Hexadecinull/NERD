@@ -1,7 +1,7 @@
 [project]
 name = "nerd-nes"
 version = "0.1.0"
-description = "NERD (NES ROM Disassembler) — a CDL-guided, bit-exact 6502 disassembly pipeline for NES ROMs, with a GUI and CLI."
+description = "NERD (NES ROM Disassembler): a CDL-guided, bit-exact 6502 disassembly pipeline for NES ROMs, with a GUI and CLI."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

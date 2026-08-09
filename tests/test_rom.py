@@ -36,8 +36,7 @@ def test_parse_header_basic():
 
 
 def test_parse_header_mapper_and_nes20_bits():
-    # Mirrors the real Tetris header this project was validated against:
-    # flags6=0x10, flags7=0x08 -> mapper 1, NES 2.0, horizontal mirroring.
+    # flags6=0x10, flags7=0x08 -> mapper 1, NES 2.0, horizontal mirroring
     header = rom.parse_header(make_ines(prg_banks=2, chr_banks=2, mapper=1, nes20=True))
     assert header.mapper == 1
     assert header.is_nes20 is True

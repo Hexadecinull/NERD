@@ -5,7 +5,7 @@ High-level orchestration of the full NERD workflow:
     game.info -> run da65 -> generate main.s/nes.cfg -> run ca65/ld65 ->
     SHA-256 compare against the original ROM.
 
-This module has no knowledge of the CLI or the GUI — both call into it the
+This module has no knowledge of the CLI or the GUI: both call into it the
 same way, through Pipeline.run_disassembly() / Pipeline.run_build_and_verify().
 """
 
@@ -64,15 +64,15 @@ class Pipeline:
                 f"This ROM's PRG-ROM is {ines.prg_rom_size // 1024}KB, which is larger "
                 f"than the {rom_mod.MAX_LINEAR_PRG_SIZE // 1024}KB that fits in a single "
                 "$8000-$FFFF window. NERD disassembles PRG-ROM as one linear block, so "
-                "ROMs relying on PRG bank switching beyond that aren't supported yet — "
-                "this would need per-bank splitting and a bank-switching-aware linker "
+                "ROMs relying on PRG bank switching beyond that aren't supported yet. "
+                "This would need per-bank splitting and a bank-switching-aware linker "
                 "config. (Mapper number alone isn't the issue: NERD's own validation ROM "
                 "is mapper 1/MMC1 with 32KB of PRG, and disassembles/rebuilds fine.)"
             )
         if ines.mapper != 0:
             self.log(
                 f"Note: mapper {ines.mapper} (not NROM). NERD disassembles the whole "
-                "PRG-ROM as one linear $8000-$FFFF block regardless of mapper — this "
+                "PRG-ROM as one linear $8000-$FFFF block regardless of mapper. This "
                 "reproduces the ROM file bit-for-bit, but the addresses/labels in the "
                 "generated source won't necessarily reflect which bank is actually "
                 "active at runtime if this cartridge bank-switches."
@@ -95,27 +95,25 @@ class Pipeline:
             if header_info.crc_ok is False:
                 self.log(
                     "WARNING: the CRC32 embedded in this CDL file does not match "
-                    "prg.bin — this CDL was likely logged against a different ROM "
+                    "prg.bin, so this CDL was likely logged against a different ROM "
                     "or a different revision. Ranges below may be misaligned."
                 )
             prg_cdl = cdl_mod.load_prg_cdl(cfg.cdl_path, ines.prg_rom_size, header_info.header_size)
             ranges = cdl_mod.extract_ranges(prg_cdl, start_addr)
             self.log(f"Extracted {len(ranges)} code/data ranges from CDL data.")
         else:
-            self.log("No CDL file provided — da65 will fall back to its own default heuristics.")
+            self.log("No CDL file provided, so da65 will fall back to its own default heuristics.")
 
         info_path = cfg.output_dir / "game.info"
         info_gen.generate_info(info_path, "prg.bin", "prg.s", start_addr, ranges)
         self.log(f"Wrote {info_path.name}")
 
         self.log("Running da65...")
-        # No trailing input filename here: game.info's own INPUTNAME already
-        # names prg.bin, and da65 errors ("Input file name already given")
-        # if it's specified both ways.
+        # No trailing filename: INPUTNAME in game.info already covers it.
         result = build_mod.run_tool(["da65", "-i", "game.info"], cwd=cfg.output_dir)
         if not result.ok:
             raise PipelineError(f"da65 failed:\n{result.stderr or result.stdout}")
-        self.log("da65 completed — prg.s generated.")
+        self.log("da65 completed, prg.s generated.")
 
         self._write_main_s(split)
         self._write_nes_cfg(split, start_addr)
@@ -158,7 +156,7 @@ class Pipeline:
         cfg = self.config
         if not (cfg.output_dir / "main.s").exists():
             raise PipelineError(
-                f"No main.s found in {cfg.output_dir} — run disassembly first (`nerd disasm` or `nerd run`)."
+                f"No main.s found in {cfg.output_dir}. Run disassembly first (`nerd disasm` or `nerd run`)."
             )
         if not cfg.rom_path.exists():
             raise PipelineError(f"ROM file not found: {cfg.rom_path}")
@@ -173,7 +171,7 @@ class Pipeline:
                 "there's no runtime trace to say otherwise). Try re-running "
                 "with a Mesen 2 Code/Data Log (--cdl)."
             )
-        self.log("Build succeeded — output.nes created.")
+        self.log("Build succeeded, output.nes created.")
 
         rebuilt = cfg.output_dir / "output.nes"
         orig_hash = build_mod.sha256_of(cfg.rom_path)
@@ -182,5 +180,5 @@ class Pipeline:
 
         self.log(f"Original SHA-256: {orig_hash}")
         self.log(f"Rebuilt  SHA-256: {new_hash}")
-        self.log("Bit-exact match!" if match else "Mismatch — rebuilt ROM differs from the original.")
+        self.log("Bit-exact match!" if match else "Mismatch: rebuilt ROM differs from the original.")
         return match

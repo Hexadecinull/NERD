@@ -1,5 +1,5 @@
 """
-NERD GUI — a small Tkinter front end over nerd.core.pipeline.
+NERD GUI: a small Tkinter front end over nerd.core.pipeline.
 
 Pipeline work runs on a background thread so the window never freezes;
 progress lines are pushed through a thread-safe queue and drained on the
@@ -22,13 +22,13 @@ from .. import __version__
 from ..core.pipeline import Pipeline, PipelineConfig, PipelineError
 from ..core.tools import check_tools
 
-APP_TITLE = "NERD — NES ROM Disassembler"
+APP_TITLE = "NERD – NES ROM Disassembler"
 
 DISCLAIMER = (
     "NERD is a reverse-engineering and educational tool.\n\n"
     "It's meant to help homebrew developers, students, and retro-computing\n"
     "enthusiasts study and modify NES software they legally own or otherwise\n"
-    "have the right to use — ROMs dumped from cartridges you own, homebrew,\n"
+    "have the right to use: ROMs dumped from cartridges you own, homebrew,\n"
     "or public-domain releases.\n\n"
     "NERD does not download, host, crack, or distribute copyrighted ROM files.\n"
     "You're responsible for only using it with ROMs you're legally entitled to use."
@@ -174,9 +174,9 @@ class NerdApp(tk.Tk):
     def _show_about(self) -> None:
         messagebox.showinfo(
             "About NERD",
-            f"NERD — NES ROM Disassembler v{__version__}\nMIT License\n\n"
+            f"NERD – NES ROM Disassembler v{__version__}\nMIT License\n\n"
             "Splits a ROM, converts a Mesen 2 CDL log into da65 RANGE data,\n"
-            "disassembles with da65, and reassembles with ca65/ld65 —\n"
+            "disassembles with da65, and reassembles with ca65/ld65,\n"
             "verifying the rebuild is bit-for-bit identical to the original.\n\n" + DISCLAIMER,
         )
 
@@ -267,7 +267,7 @@ class NerdApp(tk.Tk):
                 self._log(f"ERROR: {msg}")
                 self.after(0, lambda: self.status_var.set("Failed."))
                 self.after(0, lambda: messagebox.showerror(APP_TITLE, msg))
-            except Exception as e:  # noqa: BLE001 — surface anything unexpected rather than hang
+            except Exception as e:  # noqa: BLE001, catches everything so the GUI never hangs silently
                 msg = str(e)
                 self._log(f"Unexpected error: {msg}")
                 self.after(0, lambda: self.status_var.set("Failed."))
